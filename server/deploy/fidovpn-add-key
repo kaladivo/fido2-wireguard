@@ -1,0 +1,9 @@
+#!/bin/bash
+set -euo pipefail
+if [[ $# != 1 || ! $1 =~ ^(trezor|yubikey):[a-f0-9]{64}$ ]]; then
+    echo 'Usage: fidovpn-add-key FINGERPRINT < registration.json' >&2
+    exit 2
+fi
+exec /usr/bin/curl --disable --noproxy '*' --unix-socket /var/lib/fidovpn/admin.sock \
+    --silent --show-error --fail-with-body --max-time 10 --data-binary @- \
+    -H "X-Fingerprint: $1" http://localhost/add-key

@@ -1,0 +1,7 @@
+[Interface]
+Address = 10.203.0.1/30
+ListenPort = 51820
+MTU = 1380
+PreUp = nft -f /etc/fidovpn/firewall.nft
+PostUp = wg set %i private-key /etc/fidovpn/gateway.key
+PostDown = nft delete table inet fidovpn

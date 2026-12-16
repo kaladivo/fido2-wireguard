@@ -1,0 +1,11 @@
+#!/bin/bash
+set -euo pipefail
+here=$PWD
+cd "$(dirname "$0")/cli"
+if [[ ! -x build/fidovpn || ! -x build/tunnel ]] ||
+   [[ -n $(find Sources tunnel build.sh Bridge.h -newer build/fidovpn -print -quit) ]]; then
+    ./build.sh
+fi
+binary="$PWD/build/fidovpn"
+cd "$here"
+exec "$binary" "$@"

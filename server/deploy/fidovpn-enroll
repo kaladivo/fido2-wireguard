@@ -1,0 +1,19 @@
+#!/bin/bash
+set -euo pipefail
+umask 077
+cd /var/lib/fidovpn
+if [ -e account.json ]; then
+    echo "A key has already been enrolled." >&2
+    exit 1
+fi
+token=$(openssl rand -hex 32)
+case "${1:-}" in
+    "") ;;
+    trezor) token="trezor:$token" ;;
+    *) echo "usage: fidovpn-enroll [trezor]" >&2; exit 1 ;;
+esac
+tmp=$(mktemp)
+trap 'rm -f "$tmp"' EXIT
+printf '%s' "$token" | sha256sum | cut -d' ' -f1 > "$tmp"
+install -o root -g fidovpn -m 0640 "$tmp" enroll.sha256
+printf '%s\n' "$token"

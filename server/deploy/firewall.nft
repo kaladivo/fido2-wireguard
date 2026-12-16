@@ -1,0 +1,26 @@
+table inet fidovpn {
+    set peers {
+        type ipv4_addr
+        flags timeout
+        timeout 300s
+    }
+
+    chain input {
+        type filter hook input priority -100; policy accept;
+        iifname "wg-access" ip saddr @peers ip daddr 10.203.0.1 tcp dport 5432 accept
+        iifname "wg-access" drop
+        ip daddr 10.203.0.1 drop
+    }
+
+    chain output {
+        type filter hook output priority -100; policy accept;
+        oifname "wg-access" ip daddr @peers ip saddr 10.203.0.1 tcp sport 5432 accept
+        oifname "wg-access" drop
+    }
+
+    chain forward {
+        type filter hook forward priority -100; policy accept;
+        iifname "wg-access" drop
+        oifname "wg-access" drop
+    }
+}

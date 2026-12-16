@@ -1,0 +1,37 @@
+[Unit]
+Description=FIDO VPN WebAuthn authorization service
+Requires=wg-quick@wg-access.service
+After=wg-quick@wg-access.service
+
+[Service]
+Type=simple
+User=fidovpn
+Group=fidovpn
+WorkingDirectory=/var/lib/fidovpn
+StateDirectory=fidovpn
+StateDirectoryMode=0700
+UMask=0077
+EnvironmentFile=/etc/fidovpn/gateway.env
+ExecStart=/usr/local/bin/fidovpn
+Restart=on-failure
+RestartSec=3
+CapabilityBoundingSet=CAP_NET_ADMIN
+AmbientCapabilities=CAP_NET_ADMIN
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+RestrictAddressFamilies=AF_INET AF_NETLINK AF_UNIX
+IPAddressDeny=any
+IPAddressAllow=localhost
+ProtectKernelLogs=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+MemoryMax=96M
+
+[Install]
+WantedBy=multi-user.target

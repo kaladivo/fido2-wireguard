@@ -1,0 +1,12 @@
+.DS_Store
+cli/build/
+server/gateway
+.env*
+*.json
+*.key
+*.pem
+!server/yubico/*.pem
+*.sock
+*.log
+*.sha256
+*.conf
